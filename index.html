@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191f"><meta name="description" content="Офлайн-тренажёр точности набора на Thumb-Key">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./style.css">
+<title>Thumb-Key Trainer</title></head><body><main class="app">
+<header><div><p class="eyebrow">ТРЕНАЖЁР НАБОРА</p><h1>Thumb-Key Trainer</h1></div><button id="statsToggle" class="quiet">Статистика</button></header>
+<section class="training" id="training"><div class="topline"><span id="roundLabel">Упражнение 1</span><span id="progressLabel">0 / 0</span></div>
+<div class="prompt" id="prompt" aria-live="polite">Нажми «Начать», чтобы получить первое предложение.</div>
+<label class="sr-only" for="entry">Введи предложение</label><textarea id="entry" rows="3" placeholder="Поле ввода появится после старта" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" disabled></textarea>
+<div class="actions"><button id="startBtn" class="primary">Начать</button><button id="nextBtn" disabled>Следующее</button><button id="resetBtn" class="quiet">Сбросить</button></div>
+<div class="metrics"><div><strong id="cpm">—</strong><span>знаков/мин</span></div><div><strong id="accuracy">—</strong><span>точность</span></div><div><strong id="errors">0</strong><span>ошибок</span></div><div><strong id="elapsed">00:00</strong><span>время</span></div></div>
+<div class="status" id="status">Таймер запустится с первым введённым символом.</div></section>
+<section class="stats hidden" id="stats"><div class="section-head"><div><p class="eyebrow">ЛОКАЛЬНАЯ ИСТОРИЯ</p><h2>Статистика</h2></div><button id="backBtn" class="quiet">К тренировке</button></div>
+<div class="summary-grid"><div><strong id="sessions">0</strong><span>тренировок</span></div><div><strong id="totalChars">0</strong><span>верных знаков</span></div><div><strong id="totalErrors">0</strong><span>ошибок</span></div></div>
+<h3>Целевые буквы</h3><p class="hint">Точность по буквам считается по итоговому тексту. Подмены показывают введённый символ вместо ожидаемого.</p>
+<div class="table-wrap"><table><thead><tr><th>Буква</th><th>Предъявлено</th><th>Верно</th><th>Точность</th><th>Подмены</th></tr></thead><tbody id="letterStats"></tbody></table></div>
+<div class="actions export-actions"><button id="exportBtn">Экспорт JSON</button><label class="file-button">Импорт JSON<input id="importFile" type="file" accept="application/json,.json"></label><button id="clearStatsBtn" class="danger">Удалить историю</button></div>
+<p class="hint">Данные хранятся только в этом браузере на этом устройстве.</p><h3>Последние тренировки</h3><div id="history" class="history"></div></section>
+<footer>Без автокоррекции · Без аккаунта · Работает офлайн после первой загрузки</footer></main><script src="./app.js"></script></body></html>
