@@ -45,6 +45,9 @@ if("serviceWorker"in navigator){
    watchWorker(registration.installing);
    registration.addEventListener("updatefound",()=>watchWorker(registration.installing));
    registration.update().catch(()=>{});
+   document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="visible")registration.update().catch(()=>{});
+   });
    updateButton.addEventListener("click",()=>{
     const waiting=registration.waiting;
     if(!waiting)return;
