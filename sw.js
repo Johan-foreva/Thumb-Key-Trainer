@@ -9,6 +9,9 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
     if(!response.ok)throw new Error("Не удалось обновить ресурс: "+url);
     await cache.put(request,response);
   }));
+  // One-time migration: the previous app has no update prompt to activate this worker.
+  const keys=await caches.keys();
+  if(keys.includes("thumb-key-trainer-v2"))await self.skipWaiting();
 })()));
 
 self.addEventListener("message",event=>{
