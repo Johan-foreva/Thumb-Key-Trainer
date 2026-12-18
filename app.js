@@ -25,5 +25,35 @@ $("importFile").onchange=async ev=>{try{if(ev.target.files[0])await importJSON(e
 $("clearStatsBtn").onclick=()=>{if(!confirm("Удалить всю историю тренировок?"))return;let t=db.transaction("sessions","readwrite");t.objectStore("sessions").clear();t.oncomplete=stats};
 fetch("./sentences/basic.json").then(r=>r.json()).then(x=>{bank=x;if(!Array.isArray(bank)||!bank.length)throw Error()}).catch(()=>e.status.textContent="Не удалось загрузить sentences/basic.json. Проверь, что загружена вся папка.");
 openDB().catch(()=>e.status.textContent="Не удалось открыть локальное хранилище статистики.");
-if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker"in navigator){
+ const updateNotice=$("updateNotice"),updateButton=$("updateButton");
+ let refreshing=false;
+ const showUpdate=()=>updateNotice.classList.remove("hidden");
+ const watchWorker=worker=>{
+  if(!worker)return;
+  worker.addEventListener("statechange",()=>{
+   if(worker.state==="installed"&&navigator.serviceWorker.controller)showUpdate();
+  });
+ };
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(refreshing)location.reload();
+ });
+ addEventListener("load",async()=>{
+  try{
+   const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
+   if(registration.waiting&&navigator.serviceWorker.controller)showUpdate();
+   watchWorker(registration.installing);
+   registration.addEventListener("updatefound",()=>watchWorker(registration.installing));
+   registration.update().catch(()=>{});
+   updateButton.addEventListener("click",()=>{
+    const waiting=registration.waiting;
+    if(!waiting)return;
+    refreshing=true;
+    updateButton.disabled=true;
+    updateButton.textContent="Обновляю…";
+    waiting.postMessage({type:"SKIP_WAITING"});
+   });
+  }catch(error){}
+ });
+}
 })();
