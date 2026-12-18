@@ -2,7 +2,7 @@
 
 Офлайн-тренажёр точности набора на Android-клавиатуре [Thumb-Key](https://github.com/dessalines/thumb-key). Приложение рассчитано прежде всего на тренировку русской раскладки и проблемных букв, но технически работает в современном браузере с поддержкой PWA.
 
-**[Открыть тренажёр](https://johan-foreva.github.io/Thumb-Key-Trainer/)**
+# [Открыть тренажёр](https://johan-foreva.github.io/Thumb-Key-Trainer/)
 
 ## Возможности
 
