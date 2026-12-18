@@ -2,6 +2,17 @@
 
 Офлайн-тренажёр точности набора на Android-клавиатуре [Thumb-Key](https://github.com/dessalines/thumb-key). Приложение рассчитано прежде всего на тренировку русской раскладки и проблемных букв, но технически работает в современном браузере с поддержкой PWA.
 
+В архиве [**2026-12-18-thumb-key.zip**}(https://github.com/Johan-foreva/Thumb-Key-Trainer/blob/main/2026-12-18-thumb-key.zip) — модифицированная раскладка **MessagEase**, в которой:
+1. Добавлены дополнительные позиции свайпа для тех букв, где часто случались промахи;
+2. Изменены позиции некоторых букв (х, ш, щ);
+3. Добавлены горячо любимые «кавычки-ёлочки» и длинное тире.
+
+<p align="center">
+  <img src="screenshots/Screenshot_20261218-095619.png" width="280">
+  <img src="screenshots/Screenshot_20261218-095629.png" width="280">
+  <img src="screenshots/Screenshot_20261218-095638.png" width="280">
+</p>
+
 # [Открыть тренажёр](https://johan-foreva.github.io/Thumb-Key-Trainer/)
 
 ## Возможности
