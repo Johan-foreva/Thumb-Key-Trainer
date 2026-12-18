@@ -8,9 +8,9 @@
 3. Добавлены горячо любимые «кавычки-ёлочки» и длинное тире.
 
 <p align="center">
-  <img src="screenshots/Screenshot_20261218-095619.png" width="280">
-  <img src="screenshots/Screenshot_20261218-095629.png" width="280">
-  <img src="screenshots/Screenshot_20261218-095638.png" width="280">
+  <img src="screenshots/Screenshot_20261218-095619.png" width="250">
+  <img src="screenshots/Screenshot_20261218-095629.png" width="250">
+  <img src="screenshots/Screenshot_20261218-095638.png" width="250">
 </p>
 
 # [Открыть тренажёр](https://johan-foreva.github.io/Thumb-Key-Trainer/)
